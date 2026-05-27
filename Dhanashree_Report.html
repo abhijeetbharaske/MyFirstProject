@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Digital Performance Report - Dhanashree Hospital</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 0; 
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        
+        /* Header styling */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px; 
+            border-bottom: 2px solid #e0e0e0;
+            background-color: #fcfcfc;
+        }
+        .header-left, .header-right {
+            flex: 1; 
+        }
+        .header-center {
+            flex: 2; 
+            text-align: center;
+        }
+        .header-right {
+            text-align: right;
+        }
+        .header-left img {
+            max-height: 180px; 
+            width: auto;
+            object-fit: contain;
+        }
+        .header-right img {
+            max-height: 160px; /* Increased size for ID logo */
+            width: auto;
+            object-fit: contain;
+        }
+
+        .report-title {
+            font-size: 22pt;
+            font-weight: 900;
+            color: #2c7be5;
+            margin-bottom: 5px;
+            letter-spacing: -0.5px;
+        }
+        .report-subtitle {
+            font-size: 11pt;
+            color: #555;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        /* Main Content */
+        .content {
+            padding: 20px 40px;
+        }
+        
+        /* Executive Summary */
+        .exec-summary {
+            background-color: #f8f9fa;
+            padding: 15px 18px;
+            border-left: 4px solid #2c7be5;
+            margin-bottom: 25px;
+            font-size: 11pt;
+            line-height: 1.5;
+            border-radius: 0 6px 6px 0;
+        }
+
+        /* KPI Layout */
+        .kpi-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .kpi-card {
+            flex: 1;
+            min-width: 22%;
+            text-align: center;
+            padding: 15px 10px;
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+        }
+        .kpi-val {
+            font-size: 24pt;
+            font-weight: 800;
+            color: #2c7be5;
+            margin-bottom: 5px;
+        }
+        .kpi-title {
+            font-size: 9pt;
+            font-weight: bold;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Sections */
+        .section-title {
+            font-size: 13pt;
+            font-weight: bold;
+            color: #d11241;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            margin-top: 10px;
+            page-break-after: avoid;
+        }
+
+        /* CSS Bar Charts container */
+        .charts-wrapper {
+            margin-bottom: 30px;
+        }
+        
+        .chart-container {
+            background-color: #ffffff;
+            padding: 20px 20px 10px 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            margin-bottom: 15px;
+        }
+        
+        /* Side-by-side charts */
+        .side-by-side-charts {
+            display: flex;
+            gap: 15px;
+        }
+        .side-by-side-charts .chart-container {
+            flex: 1;
+            margin-bottom: 0;
+            padding: 15px;
+        }
+        .side-by-side-charts .chart-label {
+            width: 35%; 
+            font-size: 8.5pt;
+        }
+        .side-by-side-charts .chart-bar-area {
+            width: 65%;
+        }
+
+        .chart-title {
+            font-size: 11pt;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .side-by-side-charts .chart-title {
+            font-size: 10pt;
+            margin-bottom: 5px;
+        }
+
+        /* Definition Notes */
+        .metric-note {
+            font-size: 8pt;
+            color: #777;
+            font-style: italic;
+            text-align: center;
+            margin-bottom: 15px;
+            line-height: 1.3;
+            padding: 0 10px;
+        }
+
+        .chart-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .chart-label {
+            width: 30%;
+            text-align: right;
+            padding-right: 15px;
+            font-size: 9.5pt;
+            font-weight: 600;
+            color: #444;
+            line-height: 1.2;
+        }
+        .chart-bar-area {
+            width: 70%;
+            display: flex;
+            align-items: center;
+        }
+        .chart-bar {
+            height: 24px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 8px;
+            color: #fff;
+            font-weight: bold;
+            font-size: 9pt;
+            min-width: 35px; 
+        }
+        
+        /* Bar Colors */
+        .bar-calls { background-color: #2c7be5; }
+        .bar-leads { background-color: #f2a900; }
+        .bar-reach { background-color: #17a2b8; }
+        .bar-impressions { background-color: #6f42c1; }
+
+        .chart-legend {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 9pt;
+            color: #666;
+        }
+        .legend-item { display: inline-block; margin: 0 10px; }
+        .legend-color { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+        
+        /* Data Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            font-size: 9.5pt;
+        }
+        th, td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        th {
+            background-color: #f1f4f8;
+            color: #333;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 8pt;
+            letter-spacing: 0.5px;
+        }
+        tr:nth-child(even) {
+            background-color: #fafbfc;
+        }
+        .text-right {
+            text-align: right;
+        }
+        .status-ended {
+            color: #666;
+            font-weight: 600;
+        }
+        .status-active {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        /* Business Impact Box */
+        .impact-box {
+            background-color: #fdfaf4;
+            padding: 20px;
+            border-left: 4px solid #f2a900;
+            margin-bottom: 20px;
+            border-radius: 0 6px 6px 0;
+            page-break-inside: avoid;
+        }
+        .impact-title {
+            font-weight: bold;
+            font-size: 12pt;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .paragraph {
+            font-size: 11pt;
+            line-height: 1.6;
+            color: #444;
+            margin: 0;
+        }
+
+        /* Form Images Section */
+        .form-section {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            page-break-inside: avoid;
+        }
+        .form-description {
+            font-size: 10.5pt;
+            line-height: 1.5;
+            color: #444;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #ccc;
+        }
+        .form-images-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .form-step {
+            flex: 1;
+            text-align: center;
+        }
+        .form-step img {
+            width: 100%;
+            height: auto;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .form-step-label {
+            font-size: 8.5pt;
+            font-weight: bold;
+            color: #555;
+            margin-top: 8px;
+            text-transform: uppercase;
+        }
+        
+        /* Dashboard Button */
+        .btn-primary {
+            background-color: #2c7be5;
+            color: white !important;
+            padding: 12px 28px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+            font-size: 11pt;
+            display: inline-block;
+            box-shadow: 0 2px 4px rgba(44, 123, 229, 0.3);
+            border: 1px solid #1a68d1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header with Embedded Logos and Centered Title -->
+    <div class="header">
+        <div class="header-left">
+            <img src="dhanashree Logo.jpg" alt="Dhanashree Hospital Logo">
+        </div>
+        <div class="header-center">
+            <div class="report-title">Digital Performance Report</div>
+            <div class="report-subtitle">Meta Ads Performance | 25 Dec 2025 to 27 May 2026</div>
+        </div>
+        <div class="header-right">
+            <img src="ID Logo.jpg" alt="Interactive Dynamics Logo">
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+        
+        <div class="exec-summary">
+            <strong>Executive Summary:</strong> The Meta Ads campaigns have established a powerful local brand presence while simultaneously driving immediate action. By reaching over 7.3 Lakh unique residents, we have positioned Dhanashree Hospital as the premier choice for specialized procedures, generating 1,139 direct high-intent inquiries from people seeking care.
+        </div>
+
+        <!-- High Level KPIs -->
+        <div class="kpi-container">
+            <div class="kpi-card">
+                <div class="kpi-val">1,139</div>
+                <div class="kpi-title">Total Inquiries</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-val">7.3 Lakh</div>
+                <div class="kpi-title">Unique Reach</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-val">1.59 M</div>
+                <div class="kpi-title">Total Impressions</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-val">₹53.34</div>
+                <div class="kpi-title">Avg. Cost / Result</div>
+            </div>
+        </div>
+
+        <div class="section-title">1. Chronological Campaign Performance Breakdown</div>
+
+        <div class="charts-wrapper">
+            <!-- Full Width: Inquiries Chart -->
+            <div class="chart-container">
+                <div class="chart-title">Inquiries Volume by Month</div>
+                <div class="chart-row">
+                    <div class="chart-label">Cath Lab Cold (Moshi)<br><span style="font-size:8pt; color:#888; font-weight:normal;">Dec '25 - Feb '26</span></div>
+                    <div class="chart-bar-area"><div class="chart-bar bar-calls" style="width: 42.4%;">229</div></div>
+                </div>
+                <div class="chart-row">
+                    <div class="chart-label">Cath Lab Phone Calls<br><span style="font-size:8pt; color:#888; font-weight:normal;">March 2026</span></div>
+                    <div class="chart-bar-area"><div class="chart-bar bar-calls" style="width: 23.5%;">127</div></div>
+                </div>
+                <div class="chart-row">
+                    <div class="chart-label">Ortho Phone Calls<br><span style="font-size:8pt; color:#888; font-weight:normal;">April 2026</span></div>
+                    <div class="chart-bar-area"><div class="chart-bar bar-calls" style="width: 100%;">539</div></div>
+                </div>
+                <div class="chart-row">
+                    <div class="chart-label">Hip Replacement Leads<br><span style="font-size:8pt; color:#888; font-weight:normal;">May 2026</span></div>
+                    <div class="chart-bar-area"><div class="chart-bar bar-leads" style="width: 24.3%;">131</div></div>
+                </div>
+                <div class="chart-row">
+                    <div class="chart-label">Knee Replacement Leads<br><span style="font-size:8pt; color:#888; font-weight:normal;">May 2026</span></div>
+                    <div class="chart-bar-area"><div class="chart-bar bar-leads" style="width: 21%;">113</div></div>
+                </div>
+                <div class="chart-legend">
+                    <div class="legend-item"><span class="legend-color bar-calls"></span> Direct Phone Calls</div>
+                    <div class="legend-item"><span class="legend-color bar-leads"></span> Form Submissions (Leads)</div>
+                </div>
+            </div>
+
+            <!-- Side-by-Side: Reach & Impressions -->
+            <div class="side-by-side-charts">
+                <!-- Unique Reach Chart -->
+                <div class="chart-container">
+                    <div class="chart-title" style="color: #17a2b8;">Unique Reach</div>
+                    <div class="metric-note"><strong>What is this?</strong> Reach is the total number of unique local people who saw your ad at least once.</div>
+                    
+                    <div class="chart-row">
+                        <div class="chart-label">Cath Lab (Moshi)</div>
+                        <div class="chart-bar-area"><div class="chart-bar bar-reach" style="width: 34%;">105K</div></div>
+                    </div>
+                    <div class="chart-row">
+                        <div class="chart-label">Cath Lab (March)</div>
+                        <div class="chart-bar-area"><div class="chart-bar bar-reach" style="width: 23%;">71K</div></div>
+                    </div>
+                    <div class="chart-row">
+                        <div class="chart-label">Ortho (April)</div>
+                        <div class="chart-bar-area"><div class="chart-bar bar-reach" style="width: 100%;">313K</div></div>
+                    </div>
+                    <div class="chart-row">
+                        <div class="chart-label">Hip Leads (May)</div>
+                        <div class="chart-bar-area"><div class="chart-bar bar-reach" style="width: 42%;">133K</div></div>
+                    </div>
+                    <div class="chart-row">
+                        <div class="chart-label">Knee Leads (May)</div>
+                        <div class="chart-bar-area"><div class="chart-bar bar-reach" style="width: 36%;">114K</div></div>
+                    </div>
+                </div>
+
+                <!-- Impressions Chart -->
+                <div class="chart-container">
+                    <div class="chart-title" style="color: #6f42c1;">Total Impressions</div>
+                    <div class="metric-note"><strong>What is this?</strong> Impressions are the total times the ads were displayed on screens (includes multiple views by the same person).</div>
+
+                    <div class="chart-row">
+                        <div class="chart-label">Cath Lab (Moshi)</div>
+                        <div class="chart-bar-area"><div class="chart-bar bar-impressions" style="width: 32%;">245K</div></div>
+                    </div>
+                    <div class="chart-row">
+                        <div class="chart-label">Cath Lab (March)</div>
+                        <div class="chart-bar-area"><div class="chart-bar bar-impressions" style="width: 21%;">163K</div></div>
+                    </div>
+                    <div class="chart-row">
+                        <div class="chart-label">Ortho (April)</div>
+                        <div class="chart-bar-area"><div class="chart-bar bar-impressions" style="width: 100%;">775K</div></div>
+                    </div>
+                    <div class="chart-row">
+                        <div class="chart-label">Hip Leads (May)</div>
+                        <div class="chart-bar-area"><div class="chart-bar bar-impressions" style="width: 30%;">229K</div></div>
+                    </div>
+                    <div class="chart-row">
+                        <div class="chart-label">Knee Leads (May)</div>
+                        <div class="chart-bar-area"><div class="chart-bar bar-impressions" style="width: 24%;">186K</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">2. Campaign Data Table</div>
+        
+        <!-- Data Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Campaign Focus</th>
+                    <th>Status</th>
+                    <th class="text-right">Results (Inquiries)</th>
+                    <th class="text-right">Unique Reach</th>
+                    <th class="text-right">Impressions</th>
+                    <th class="text-right">Cost/Result</th>
+                    <th class="text-right">Amount Spent</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Cath Lab Cold (Moshi)</strong><br><span style="color:#777; font-size:8pt;">Lead Campaign - Cold – Moshi</span></td>
+                    <td class="status-ended">Ended</td>
+                    <td class="text-right"><strong>229</strong></td>
+                    <td class="text-right">105,039</td>
+                    <td class="text-right">244,658</td>
+                    <td class="text-right">₹55.51</td>
+                    <td class="text-right">₹12,711.86</td>
+                </tr>
+                <tr>
+                    <td><strong>Cath Lab Phone Calls</strong><br><span style="color:#777; font-size:8pt;">LeadGeneration_Cathlab_March</span></td>
+                    <td class="status-ended">Ended</td>
+                    <td class="text-right"><strong>127</strong></td>
+                    <td class="text-right">70,891</td>
+                    <td class="text-right">162,512</td>
+                    <td class="text-right">₹66.73</td>
+                    <td class="text-right">₹8,474.51</td>
+                </tr>
+                <tr>
+                    <td><strong>Ortho Phone Calls</strong><br><span style="color:#777; font-size:8pt;">LeadGen_PhoneCall_Ortho_April</span></td>
+                    <td class="status-ended">Ended</td>
+                    <td class="text-right"><strong>539</strong></td>
+                    <td class="text-right">313,495</td>
+                    <td class="text-right">774,889</td>
+                    <td class="text-right">₹47.31</td>
+                    <td class="text-right">₹25,499.44</td>
+                </tr>
+                <tr>
+                    <td><strong>Hip Replacement Leads</strong><br><span style="color:#777; font-size:8pt;">DH_HipReplacement_May2026</span></td>
+                    <td class="status-active">Active</td>
+                    <td class="text-right"><strong>131</strong></td>
+                    <td class="text-right">132,807</td>
+                    <td class="text-right">229,294</td>
+                    <td class="text-right">₹53.38</td>
+                    <td class="text-right">₹6,993.29</td>
+                </tr>
+                <tr>
+                    <td><strong>Knee Replacement Leads</strong><br><span style="color:#777; font-size:8pt;">DH_KneeReplacement_May2026</span></td>
+                    <td class="status-active">Active</td>
+                    <td class="text-right"><strong>113</strong></td>
+                    <td class="text-right">114,175</td>
+                    <td class="text-right">186,473</td>
+                    <td class="text-right">₹62.61</td>
+                    <td class="text-right">₹7,074.48</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="section-title">3. Strategic Optimization: Improving Lead Quality</div>
+        
+        <div class="form-section">
+            <div class="form-description">
+                <strong>The Challenge:</strong> While discussing the campaign performance with the hospital team, we noted that the high volume generated by the "single-click" Call Campaigns occasionally resulted in irrelevant inquiries. 
+                <br><br>
+                <strong>The Solution:</strong> To improve lead quality and ensure the reception team only spends time with serious prospects, we strategically transitioned from direct Call Campaigns to a dedicated <strong>Lead Form Strategy</strong> for the active May campaigns. This multi-step form acts as a filter, requiring intentional action from the user before they are counted as a lead.
+            </div>
+            
+            <div class="form-images-container">
+                <div class="form-step">
+                    <img src="image_3083ed.png" alt="Lead Form Step 1 - Qualifying Question">
+                    <div class="form-step-label">Step 1: Qualification<br><span style="text-transform:none; font-weight:normal; color:#777;">(e.g., Have you done an X-Ray/MRI?)</span></div>
+                </div>
+                <div class="form-step">
+                    <img src="image_30842b.png" alt="Lead Form Step 2 - Contact Info">
+                    <div class="form-step-label">Step 2: Contact Info<br><span style="text-transform:none; font-weight:normal; color:#777;">(Name & Phone Number)</span></div>
+                </div>
+                <div class="form-step">
+                    <img src="image_3086f1.png" alt="Lead Form Step 3 - Privacy Policy">
+                    <div class="form-step-label">Step 3: Privacy Policy<br><span style="text-transform:none; font-weight:normal; color:#777;">(Meta Data Consent)</span></div>
+                </div>
+                <div class="form-step">
+                    <img src="image_30872d.png" alt="Lead Form Step 4 - Completion">
+                    <div class="form-step-label">Step 4: Completion<br><span style="text-transform:none; font-weight:normal; color:#777;">(Submitted as Verified Lead)</span></div>
+                </div>
+            </div>
+            <div style="text-align: center; font-size: 8.5pt; color: #777; margin-top: 15px; font-style: italic;">
+                *The example above shows the Knee Replacement user flow. A similar dedicated form structure is utilized for the Hip Replacement campaign.
+            </div>
+        </div>
+
+        <div class="section-title">4. Real-Time Lead Management & Handoff</div>
+        
+        <div class="form-section">
+            <div class="form-description">
+                <strong>Streamlined Operations:</strong> To ensure the hospital's reception team can contact inquiring people immediately, we have integrated the Meta Lead Forms to automatically sync directly into a live, collaborative Google Sheet. 
+                <br><br>
+                For ease of daily handling, the dashboard is cleanly separated into two dedicated tabs: <strong>Knee Leads</strong> and <strong>Hip Leads</strong>. This setup allows the hospital staff to easily process incoming data, utilizing built-in dropdowns for tracking Lead Status and columns for Appointment Dates and Receptionist Notes.
+            </div>
+            
+            <div style="text-align: center; margin-bottom: 25px;">
+                <img src="image_30f4a6.png" alt="Live Lead Dashboard Screenshot" style="max-width: 100%; height: auto; border: 1px solid #ccc; border-radius: 6px; box-shadow: 0 4px 8px rgba(0,0,0,0.05);">
+            </div>
+            
+            <div style="text-align: center;">
+                <a href="https://docs.google.com/spreadsheets/d/1wk4_rNJFNnEvSR33F2Ngp3MPNM6XiBnkA7lavJTk-7Y/edit?gid=0#gid=0" target="_blank" class="btn-primary">Access Live Lead Dashboard</a>
+                <div style="font-size: 8.5pt; color: #777; margin-top: 8px;">(Clicking the button above will open the Google Sheet directly)</div>
+            </div>
+        </div>
+
+        <!-- Strategic Impact -->
+        <div class="impact-box">
+            <div class="impact-title">The "Digital Billboard" Effect & High-Intent Action</div>
+            <p class="paragraph">
+                The data shows a dual-benefit strategy. First, the ads acted as an interactive digital billboard, successfully placing Dhanashree Hospital's specialized services in front of <strong>736,407 unique local residents</strong> (Reach), with many seeing the ads multiple times to reinforce trust (1.59 Million Impressions). 
+                <br><br>
+                Second, through our active optimization (transitioning from pure volume calls to qualified form submissions), we ensured that these impressions translated directly into <strong>1,139 verified, high-quality inquiries</strong> for critical, high-revenue departments at a highly efficient average cost of ₹53.34 per result.
+            </p>
+        </div>
+
+    </div>
+
+</body>
+</html>
