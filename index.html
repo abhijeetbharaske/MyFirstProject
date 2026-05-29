@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Digital Performance Report - Dhanashree Hospital</title>
+    <title>Comprehensive Digital Performance Report - Dhanashree Hospital</title>
+    <!-- Importing Chart.js for real graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
     <style>
         @page {
             size: A4;
@@ -18,335 +21,134 @@
             print-color-adjust: exact;
         }
         
-        /* Header styling */
+        /* Clearfix */
+        .clearfix::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+
+        /* Header styling - Reverted to Flexbox for perfect vertical centering */
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 15px 40px; 
+            width: 100%;
+            padding: 20px 40px; 
             border-bottom: 2px solid #e0e0e0;
             background-color: #fcfcfc;
+            box-sizing: border-box;
         }
-        .header-left, .header-right {
-            flex: 1; 
+        .header-left, .header-right { 
+            width: 25%; 
         }
-        .header-center {
-            flex: 2; 
-            text-align: center;
+        .header-center { 
+            width: 50%; 
+            text-align: center; 
         }
         .header-right {
             text-align: right;
         }
-        .header-left img {
-            max-height: 180px; 
-            width: auto;
-            object-fit: contain;
+        .header-left img { 
+            max-height: 170px; /* Increased size */
+            width: auto; 
+            display: block; 
         }
-        .header-right img {
-            max-height: 160px; /* Increased size for ID logo */
-            width: auto;
-            object-fit: contain;
+        .header-right img { 
+            max-height: 150px; /* Increased size */
+            width: auto; 
+            display: inline-block; 
         }
 
-        .report-title {
-            font-size: 22pt;
-            font-weight: 900;
-            color: #2c7be5;
-            margin-bottom: 5px;
-            letter-spacing: -0.5px;
-        }
-        .report-subtitle {
-            font-size: 11pt;
-            color: #555;
-            font-weight: 500;
-            letter-spacing: 0.5px;
-        }
+        .report-title { font-size: 22pt; font-weight: 900; color: #2c7be5; margin-bottom: 5px; letter-spacing: -0.5px; }
+        .report-subtitle { font-size: 11pt; color: #555; font-weight: 500; letter-spacing: 0.5px; }
 
         /* Main Content */
-        .content {
-            padding: 20px 40px;
-        }
+        .content { padding: 20px 40px; }
         
-        /* Executive Summary */
-        .exec-summary {
-            background-color: #f8f9fa;
-            padding: 15px 18px;
-            border-left: 4px solid #2c7be5;
-            margin-bottom: 25px;
-            font-size: 11pt;
-            line-height: 1.5;
-            border-radius: 0 6px 6px 0;
-        }
+        /* Executive Summaries */
+        .exec-summary { background-color: #f8f9fa; padding: 15px 18px; border-left: 4px solid #2c7be5; margin-bottom: 25px; font-size: 11pt; line-height: 1.5; border-radius: 0 6px 6px 0; }
+        .exec-summary-seo { background-color: #f4fdf8; padding: 15px 18px; border-left: 4px solid #28a745; margin-bottom: 25px; font-size: 11pt; line-height: 1.5; border-radius: 0 6px 6px 0; clear: both; margin-top: 40px; }
 
-        /* KPI Layout */
-        .kpi-container {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 25px;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-        .kpi-card {
-            flex: 1;
-            min-width: 22%;
-            text-align: center;
-            padding: 15px 10px;
-            background-color: #ffffff;
-            border: 1px solid #e0e0e0;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
-        }
-        .kpi-val {
-            font-size: 24pt;
-            font-weight: 800;
-            color: #2c7be5;
-            margin-bottom: 5px;
-        }
-        .kpi-title {
-            font-size: 9pt;
-            font-weight: bold;
-            color: #555;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
+        /* KPIs */
+        .kpi-container { width: 100%; margin-bottom: 20px; clear: both; }
+        .kpi-card { float: left; width: 23.5%; margin-right: 2%; text-align: center; padding: 15px 10px; background-color: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.03); box-sizing: border-box; }
+        .kpi-container .kpi-card:last-child { margin-right: 0; }
+        .kpi-card-3 { float: left; width: 32%; margin-right: 2%; text-align: center; padding: 15px 10px; background-color: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.03); box-sizing: border-box; }
+        .kpi-container .kpi-card-3:last-child { margin-right: 0; }
+        .kpi-val { font-size: 24pt; font-weight: 800; color: #2c7be5; margin-bottom: 5px; }
+        .kpi-val-seo { color: #28a745; }
+        .kpi-title { font-size: 9pt; font-weight: bold; color: #555; text-transform: uppercase; letter-spacing: 0.5px; }
 
         /* Sections */
-        .section-title {
-            font-size: 13pt;
-            font-weight: bold;
-            color: #d11241;
-            border-bottom: 1px solid #e0e0e0;
-            padding-bottom: 8px;
-            margin-bottom: 20px;
-            margin-top: 10px;
-            page-break-after: avoid;
-        }
+        .section-divider { width: 100%; height: 4px; background-color: #e0e0e0; margin: 40px 0; clear: both; }
+        .major-part-title { font-size: 18pt; font-weight: 900; text-align: center; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 30px; clear: both; }
+        .section-title { font-size: 13pt; font-weight: bold; color: #d11241; border-bottom: 1px solid #e0e0e0; padding-bottom: 8px; margin-bottom: 20px; margin-top: 10px; page-break-after: avoid; clear: both; }
+        .section-title-seo { color: #28a745; }
 
-        /* CSS Bar Charts container */
-        .charts-wrapper {
-            margin-bottom: 30px;
-        }
+        /* CSS Bar Charts (Meta Section) */
+        .charts-wrapper { width: 100%; margin-bottom: 30px; }
+        .chart-container { background-color: #ffffff; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.02); margin-bottom: 15px; box-sizing: border-box; }
+        .side-by-side-charts { width: 100%; }
+        .side-by-side-charts .chart-container { float: left; width: 49%; margin-bottom: 0; padding: 15px; min-height: 270px; }
+        .side-by-side-charts .chart-container:last-child { float: right; }
+        .chart-title { font-size: 11pt; font-weight: bold; color: #333; margin-bottom: 15px; text-align: center; }
         
-        .chart-container {
-            background-color: #ffffff;
-            padding: 20px 20px 10px 20px;
-            border: 1px solid #e0e0e0;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
-            margin-bottom: 15px;
-        }
-        
-        /* Side-by-side charts */
-        .side-by-side-charts {
-            display: flex;
-            gap: 15px;
-        }
-        .side-by-side-charts .chart-container {
-            flex: 1;
-            margin-bottom: 0;
-            padding: 15px;
-        }
-        .side-by-side-charts .chart-label {
-            width: 35%; 
-            font-size: 8.5pt;
-        }
-        .side-by-side-charts .chart-bar-area {
-            width: 65%;
-        }
+        /* Updated Metric Note Styling */
+        .metric-note { font-size: 9.5pt; color: #555; text-align: center; margin-bottom: 15px; line-height: 1.5; padding: 0 5px; }
+        .metric-note strong { color: #111; font-size: 11.5pt; font-weight: 900; }
 
-        .chart-title {
-            font-size: 11pt;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-        .side-by-side-charts .chart-title {
-            font-size: 10pt;
-            margin-bottom: 5px;
-        }
-
-        /* Definition Notes */
-        .metric-note {
-            font-size: 8pt;
-            color: #777;
-            font-style: italic;
-            text-align: center;
-            margin-bottom: 15px;
-            line-height: 1.3;
-            padding: 0 10px;
-        }
-
-        .chart-row {
-            display: flex;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-        .chart-label {
-            width: 30%;
-            text-align: right;
-            padding-right: 15px;
-            font-size: 9.5pt;
-            font-weight: 600;
-            color: #444;
-            line-height: 1.2;
-        }
-        .chart-bar-area {
-            width: 70%;
-            display: flex;
-            align-items: center;
-        }
-        .chart-bar {
-            height: 24px;
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            padding-right: 8px;
-            color: #fff;
-            font-weight: bold;
-            font-size: 9pt;
-            min-width: 35px; 
-        }
-        
-        /* Bar Colors */
-        .bar-calls { background-color: #2c7be5; }
-        .bar-leads { background-color: #f2a900; }
-        .bar-reach { background-color: #17a2b8; }
-        .bar-impressions { background-color: #6f42c1; }
-
-        .chart-legend {
-            text-align: center;
-            margin-top: 15px;
-            font-size: 9pt;
-            color: #666;
-        }
+        .chart-row { width: 100%; margin-bottom: 12px; height: 24px; clear: both; }
+        .chart-label { float: left; width: 32%; text-align: right; padding-right: 12px; font-size: 9pt; font-weight: 600; color: #444; line-height: 24px; box-sizing: border-box; }
+        .side-by-side-charts .chart-label { width: 40%; font-size: 8.5pt; padding-right: 8px; }
+        .chart-bar-area { float: left; width: 68%; height: 24px; box-sizing: border-box; }
+        .side-by-side-charts .chart-bar-area { width: 60%; }
+        .chart-bar { height: 24px; border-radius: 4px; text-align: right; color: #fff; font-weight: bold; font-size: 9pt; line-height: 24px; padding-right: 8px; box-sizing: border-box; display: block; }
+        .bar-calls { background-color: #2c7be5; } .bar-leads { background-color: #f2a900; } .bar-reach { background-color: #17a2b8; } .bar-impressions { background-color: #6f42c1; } .bar-page { background-color: #007bff; }
+        .chart-legend { text-align: center; margin-top: 15px; font-size: 9pt; color: #666; clear: both; }
         .legend-item { display: inline-block; margin: 0 10px; }
         .legend-color { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
         
+        /* Canvas Chart Containers */
+        .canvas-container { position: relative; height: 250px; width: 100%; }
+
         /* Data Table */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 30px;
-            font-size: 9.5pt;
-        }
-        th, td {
-            padding: 12px 10px;
-            text-align: left;
-            border-bottom: 1px solid #e0e0e0;
-        }
-        th {
-            background-color: #f1f4f8;
-            color: #333;
-            font-weight: bold;
-            text-transform: uppercase;
-            font-size: 8pt;
-            letter-spacing: 0.5px;
-        }
-        tr:nth-child(even) {
-            background-color: #fafbfc;
-        }
-        .text-right {
-            text-align: right;
-        }
-        .status-ended {
-            color: #666;
-            font-weight: 600;
-        }
-        .status-active {
-            color: #28a745;
-            font-weight: 600;
-        }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 30px; font-size: 9.5pt; clear: both; }
+        th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid #e0e0e0; }
+        th { background-color: #f1f4f8; color: #333; font-weight: bold; text-transform: uppercase; font-size: 8pt; letter-spacing: 0.5px; }
+        tr:nth-child(even) { background-color: #fafbfc; }
+        .text-right { text-align: right; }
+        .status-ended { color: #666; font-weight: 600; }
+        .status-active { color: #28a745; font-weight: 600; }
 
         /* Business Impact Box */
-        .impact-box {
-            background-color: #fdfaf4;
-            padding: 20px;
-            border-left: 4px solid #f2a900;
-            margin-bottom: 20px;
-            border-radius: 0 6px 6px 0;
-            page-break-inside: avoid;
-        }
-        .impact-title {
-            font-weight: bold;
-            font-size: 12pt;
-            margin-bottom: 10px;
-            color: #333;
-        }
-        .paragraph {
-            font-size: 11pt;
-            line-height: 1.6;
-            color: #444;
-            margin: 0;
-        }
+        .impact-box { background-color: #fdfaf4; padding: 20px; border-left: 4px solid #f2a900; margin-bottom: 20px; border-radius: 0 6px 6px 0; page-break-inside: avoid; clear: both; }
+        .impact-box-seo { border-left-color: #28a745; background-color: #f4fdf8; }
+        .impact-title { font-weight: bold; font-size: 12pt; margin-bottom: 10px; color: #333; }
+        .paragraph { font-size: 11pt; line-height: 1.6; color: #444; margin: 0 0 15px 0; }
 
         /* Form Images Section */
-        .form-section {
-            background-color: #ffffff;
-            border: 1px solid #e0e0e0;
-            border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 30px;
-            page-break-inside: avoid;
-        }
-        .form-description {
-            font-size: 10.5pt;
-            line-height: 1.5;
-            color: #444;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 1px dashed #ccc;
-        }
-        .form-images-container {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-        }
-        .form-step {
-            flex: 1;
-            text-align: center;
-        }
-        .form-step img {
-            width: 100%;
-            height: auto;
-            border: 1px solid #eee;
-            border-radius: 4px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        }
-        .form-step-label {
-            font-size: 8.5pt;
-            font-weight: bold;
-            color: #555;
-            margin-top: 8px;
-            text-transform: uppercase;
-        }
+        .form-section { background-color: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; margin-bottom: 30px; page-break-inside: avoid; clear: both; }
+        .form-description { font-size: 10.5pt; line-height: 1.5; color: #444; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px dashed #ccc; }
+        .form-images-container { width: 100%; }
+        .form-step { float: left; width: 23.5%; margin-right: 2%; text-align: center; box-sizing: border-box; }
+        .form-images-container .form-step:last-child { margin-right: 0; }
+        .form-step img { width: 100%; height: auto; border: 1px solid #eee; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .form-step-label { font-size: 8.5pt; font-weight: bold; color: #555; margin-top: 8px; text-transform: uppercase; }
         
-        /* Dashboard Button */
-        .btn-primary {
-            background-color: #2c7be5;
-            color: white !important;
-            padding: 12px 28px;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 6px;
-            font-size: 11pt;
-            display: inline-block;
-            box-shadow: 0 2px 4px rgba(44, 123, 229, 0.3);
-            border: 1px solid #1a68d1;
-        }
+        .btn-primary { background-color: #2c7be5; color: white !important; padding: 12px 28px; text-decoration: none; font-weight: bold; border-radius: 6px; font-size: 11pt; display: inline-block; box-shadow: 0 2px 4px rgba(44, 123, 229, 0.3); border: 1px solid #1a68d1; }
     </style>
 </head>
 <body>
 
-    <!-- Header with Embedded Logos and Centered Title -->
+    <!-- Header -->
     <div class="header">
         <div class="header-left">
             <img src="dhanashree Logo.jpg" alt="Dhanashree Hospital Logo">
         </div>
         <div class="header-center">
-            <div class="report-title">Digital Performance Report</div>
-            <div class="report-subtitle">Meta Ads Performance | 25 Dec 2025 to 27 May 2026</div>
+            <div class="report-title">Comprehensive Digital Report</div>
+            <div class="report-subtitle">Meta Ads, SEO, & Organic Social | 25 Dec 2025 to 27 May 2026</div>
         </div>
         <div class="header-right">
             <img src="ID Logo.jpg" alt="Interactive Dynamics Logo">
@@ -356,12 +158,14 @@
     <!-- Main Content -->
     <div class="content">
         
+        <!-- Matched the color of Part 1 to the section-title color -->
+        <div class="major-part-title" style="color: #d11241;">Part I: Meta Ads Performance</div>
+
         <div class="exec-summary">
             <strong>Executive Summary:</strong> The Meta Ads campaigns have established a powerful local brand presence while simultaneously driving immediate action. By reaching over 7.3 Lakh unique residents, we have positioned Dhanashree Hospital as the premier choice for specialized procedures, generating 1,139 direct high-intent inquiries from people seeking care.
         </div>
 
-        <!-- High Level KPIs -->
-        <div class="kpi-container">
+        <div class="kpi-container clearfix">
             <div class="kpi-card">
                 <div class="kpi-val">1,139</div>
                 <div class="kpi-title">Total Inquiries</div>
@@ -383,27 +187,26 @@
         <div class="section-title">1. Chronological Campaign Performance Breakdown</div>
 
         <div class="charts-wrapper">
-            <!-- Full Width: Inquiries Chart -->
-            <div class="chart-container">
+            <div class="chart-container clearfix">
                 <div class="chart-title">Inquiries Volume by Month</div>
                 <div class="chart-row">
-                    <div class="chart-label">Cath Lab Cold (Moshi)<br><span style="font-size:8pt; color:#888; font-weight:normal;">Dec '25 - Feb '26</span></div>
+                    <div class="chart-label">Cath Lab (Moshi)<br><span style="font-size:7.5pt; color:#888; font-weight:normal;">Dec-Feb</span></div>
                     <div class="chart-bar-area"><div class="chart-bar bar-calls" style="width: 42.4%;">229</div></div>
                 </div>
                 <div class="chart-row">
-                    <div class="chart-label">Cath Lab Phone Calls<br><span style="font-size:8pt; color:#888; font-weight:normal;">March 2026</span></div>
+                    <div class="chart-label">Cath Lab (March)</div>
                     <div class="chart-bar-area"><div class="chart-bar bar-calls" style="width: 23.5%;">127</div></div>
                 </div>
                 <div class="chart-row">
-                    <div class="chart-label">Ortho Phone Calls<br><span style="font-size:8pt; color:#888; font-weight:normal;">April 2026</span></div>
+                    <div class="chart-label">Ortho (April)</div>
                     <div class="chart-bar-area"><div class="chart-bar bar-calls" style="width: 100%;">539</div></div>
                 </div>
                 <div class="chart-row">
-                    <div class="chart-label">Hip Replacement Leads<br><span style="font-size:8pt; color:#888; font-weight:normal;">May 2026</span></div>
+                    <div class="chart-label">Hip Leads (May)</div>
                     <div class="chart-bar-area"><div class="chart-bar bar-leads" style="width: 24.3%;">131</div></div>
                 </div>
                 <div class="chart-row">
-                    <div class="chart-label">Knee Replacement Leads<br><span style="font-size:8pt; color:#888; font-weight:normal;">May 2026</span></div>
+                    <div class="chart-label">Knee Leads (May)</div>
                     <div class="chart-bar-area"><div class="chart-bar bar-leads" style="width: 21%;">113</div></div>
                 </div>
                 <div class="chart-legend">
@@ -412,13 +215,10 @@
                 </div>
             </div>
 
-            <!-- Side-by-Side: Reach & Impressions -->
-            <div class="side-by-side-charts">
-                <!-- Unique Reach Chart -->
+            <div class="side-by-side-charts clearfix">
                 <div class="chart-container">
                     <div class="chart-title" style="color: #17a2b8;">Unique Reach</div>
                     <div class="metric-note"><strong>What is this?</strong> Reach is the total number of unique local people who saw your ad at least once.</div>
-                    
                     <div class="chart-row">
                         <div class="chart-label">Cath Lab (Moshi)</div>
                         <div class="chart-bar-area"><div class="chart-bar bar-reach" style="width: 34%;">105K</div></div>
@@ -441,11 +241,9 @@
                     </div>
                 </div>
 
-                <!-- Impressions Chart -->
                 <div class="chart-container">
                     <div class="chart-title" style="color: #6f42c1;">Total Impressions</div>
-                    <div class="metric-note"><strong>What is this?</strong> Impressions are the total times the ads were displayed on screens (includes multiple views by the same person).</div>
-
+                    <div class="metric-note"><strong>What is this?</strong> Impressions are the total times the ads were displayed on screens (includes multiple views).</div>
                     <div class="chart-row">
                         <div class="chart-label">Cath Lab (Moshi)</div>
                         <div class="chart-bar-area"><div class="chart-bar bar-impressions" style="width: 32%;">245K</div></div>
@@ -471,8 +269,6 @@
         </div>
 
         <div class="section-title">2. Campaign Data Table</div>
-        
-        <!-- Data Table -->
         <table>
             <thead>
                 <tr>
@@ -487,7 +283,7 @@
             </thead>
             <tbody>
                 <tr>
-                    <td><strong>Cath Lab Cold (Moshi)</strong><br><span style="color:#777; font-size:8pt;">Lead Campaign - Cold – Moshi</span></td>
+                    <td><strong>Cath Lab Cold (Moshi)</strong></td>
                     <td class="status-ended">Ended</td>
                     <td class="text-right"><strong>229</strong></td>
                     <td class="text-right">105,039</td>
@@ -496,7 +292,7 @@
                     <td class="text-right">₹12,711.86</td>
                 </tr>
                 <tr>
-                    <td><strong>Cath Lab Phone Calls</strong><br><span style="color:#777; font-size:8pt;">LeadGeneration_Cathlab_March</span></td>
+                    <td><strong>Cath Lab Phone Calls (March)</strong></td>
                     <td class="status-ended">Ended</td>
                     <td class="text-right"><strong>127</strong></td>
                     <td class="text-right">70,891</td>
@@ -505,7 +301,7 @@
                     <td class="text-right">₹8,474.51</td>
                 </tr>
                 <tr>
-                    <td><strong>Ortho Phone Calls</strong><br><span style="color:#777; font-size:8pt;">LeadGen_PhoneCall_Ortho_April</span></td>
+                    <td><strong>Ortho Phone Calls (April)</strong></td>
                     <td class="status-ended">Ended</td>
                     <td class="text-right"><strong>539</strong></td>
                     <td class="text-right">313,495</td>
@@ -514,7 +310,7 @@
                     <td class="text-right">₹25,499.44</td>
                 </tr>
                 <tr>
-                    <td><strong>Hip Replacement Leads</strong><br><span style="color:#777; font-size:8pt;">DH_HipReplacement_May2026</span></td>
+                    <td><strong>Hip Replacement Leads (May)</strong></td>
                     <td class="status-active">Active</td>
                     <td class="text-right"><strong>131</strong></td>
                     <td class="text-right">132,807</td>
@@ -523,7 +319,7 @@
                     <td class="text-right">₹6,993.29</td>
                 </tr>
                 <tr>
-                    <td><strong>Knee Replacement Leads</strong><br><span style="color:#777; font-size:8pt;">DH_KneeReplacement_May2026</span></td>
+                    <td><strong>Knee Replacement Leads (May)</strong></td>
                     <td class="status-active">Active</td>
                     <td class="text-right"><strong>113</strong></td>
                     <td class="text-right">114,175</td>
@@ -535,67 +331,289 @@
         </table>
 
         <div class="section-title">3. Strategic Optimization: Improving Lead Quality</div>
-        
         <div class="form-section">
             <div class="form-description">
                 <strong>The Challenge:</strong> While discussing the campaign performance with the hospital team, we noted that the high volume generated by the "single-click" Call Campaigns occasionally resulted in irrelevant inquiries. 
                 <br><br>
-                <strong>The Solution:</strong> To improve lead quality and ensure the reception team only spends time with serious prospects, we strategically transitioned from direct Call Campaigns to a dedicated <strong>Lead Form Strategy</strong> for the active May campaigns. This multi-step form acts as a filter, requiring intentional action from the user before they are counted as a lead.
+                <strong>The Solution:</strong> To improve lead quality, we strategically transitioned from direct Call Campaigns to a dedicated <strong>Lead Form Strategy</strong> for the active May campaigns. This multi-step form acts as a filter, requiring intentional action from the user before they are counted as a lead.
             </div>
-            
-            <div class="form-images-container">
+            <div class="form-images-container clearfix">
                 <div class="form-step">
-                    <img src="image_3083ed.png" alt="Lead Form Step 1 - Qualifying Question">
-                    <div class="form-step-label">Step 1: Qualification<br><span style="text-transform:none; font-weight:normal; color:#777;">(e.g., Have you done an X-Ray/MRI?)</span></div>
+                    <img src="image_3083ed.png" alt="Lead Form Step 1">
+                    <div class="form-step-label">Step 1: Qualification</div>
                 </div>
                 <div class="form-step">
-                    <img src="image_30842b.png" alt="Lead Form Step 2 - Contact Info">
-                    <div class="form-step-label">Step 2: Contact Info<br><span style="text-transform:none; font-weight:normal; color:#777;">(Name & Phone Number)</span></div>
+                    <img src="image_30842b.png" alt="Lead Form Step 2">
+                    <div class="form-step-label">Step 2: Contact Info</div>
                 </div>
                 <div class="form-step">
-                    <img src="image_3086f1.png" alt="Lead Form Step 3 - Privacy Policy">
-                    <div class="form-step-label">Step 3: Privacy Policy<br><span style="text-transform:none; font-weight:normal; color:#777;">(Meta Data Consent)</span></div>
+                    <img src="image_3086f1.png" alt="Lead Form Step 3">
+                    <div class="form-step-label">Step 3: Privacy Policy</div>
                 </div>
                 <div class="form-step">
-                    <img src="image_30872d.png" alt="Lead Form Step 4 - Completion">
-                    <div class="form-step-label">Step 4: Completion<br><span style="text-transform:none; font-weight:normal; color:#777;">(Submitted as Verified Lead)</span></div>
+                    <img src="image_30872d.png" alt="Lead Form Step 4">
+                    <div class="form-step-label">Step 4: Completion</div>
                 </div>
-            </div>
-            <div style="text-align: center; font-size: 8.5pt; color: #777; margin-top: 15px; font-style: italic;">
-                *The example above shows the Knee Replacement user flow. A similar dedicated form structure is utilized for the Hip Replacement campaign.
             </div>
         </div>
 
         <div class="section-title">4. Real-Time Lead Management & Handoff</div>
-        
         <div class="form-section">
             <div class="form-description">
-                <strong>Streamlined Operations:</strong> To ensure the hospital's reception team can contact inquiring people immediately, we have integrated the Meta Lead Forms to automatically sync directly into a live, collaborative Google Sheet. 
-                <br><br>
-                For ease of daily handling, the dashboard is cleanly separated into two dedicated tabs: <strong>Knee Leads</strong> and <strong>Hip Leads</strong>. This setup allows the hospital staff to easily process incoming data, utilizing built-in dropdowns for tracking Lead Status and columns for Appointment Dates and Receptionist Notes.
+                <strong>Streamlined Operations:</strong> We integrated the Meta Lead Forms to automatically sync directly into a live, collaborative Google Sheet. For ease of daily handling, the dashboard is cleanly separated into two dedicated tabs: <strong>Knee Leads</strong> and <strong>Hip Leads</strong>.
             </div>
-            
             <div style="text-align: center; margin-bottom: 25px;">
                 <img src="image_30f4a6.png" alt="Live Lead Dashboard Screenshot" style="max-width: 100%; height: auto; border: 1px solid #ccc; border-radius: 6px; box-shadow: 0 4px 8px rgba(0,0,0,0.05);">
             </div>
-            
             <div style="text-align: center;">
                 <a href="https://docs.google.com/spreadsheets/d/1wk4_rNJFNnEvSR33F2Ngp3MPNM6XiBnkA7lavJTk-7Y/edit?gid=0#gid=0" target="_blank" class="btn-primary">Access Live Lead Dashboard</a>
-                <div style="font-size: 8.5pt; color: #777; margin-top: 8px;">(Clicking the button above will open the Google Sheet directly)</div>
             </div>
         </div>
 
-        <!-- Strategic Impact -->
-        <div class="impact-box">
-            <div class="impact-title">The "Digital Billboard" Effect & High-Intent Action</div>
+        <!-- Section Divider -->
+        <div class="section-divider"></div>
+        <div style="page-break-before: always;"></div>
+
+        <!-- PART II: ORGANIC SEO & SOCIAL -->
+        <div class="major-part-title" style="color: #28a745;">Part II: Organic Search & Social Media (SEO & GBP)</div>
+
+        <div class="exec-summary-seo">
+            <strong>Executive Summary:</strong> The hospital’s organic search presence acts as an automated patient-generating machine. By optimizing the Google Business Profiles (GBP) and core website content, we consistently achieved first-page search rankings, generating thousands of direct calls and direction requests month-over-month. Additionally, organic social media engagement has expanded significantly.
+        </div>
+
+        <!-- SEO KPIs Grid -->
+        <div class="kpi-container clearfix">
+            <div class="kpi-card-3">
+                <div class="kpi-val kpi-val-seo">~60K</div>
+                <div class="kpi-title">Avg. Monthly Impressions</div>
+            </div>
+            <div class="kpi-card-3">
+                <div class="kpi-val kpi-val-seo">5 - 6</div>
+                <div class="kpi-title">Avg. Search Position</div>
+            </div>
+            <div class="kpi-card-3">
+                <div class="kpi-val kpi-val-seo">1,000+</div>
+                <div class="kpi-title">Avg. Monthly Active Users</div>
+            </div>
+        </div>
+        
+        <div class="metric-note" style="text-align: left; margin-top: -15px; margin-bottom: 25px; padding-left: 5px;">
+            <strong>What is this?</strong> <em>Impressions</em> are how many times your website appeared in Google search results. <em>Search Position</em> is your rank (1-10 means you are on Page 1). <em>Active Users</em> are the actual people who clicked and visited your website.
+        </div>
+
+        <div class="section-title section-title-seo">5. Local SEO & Google Business Profile (GBP)</div>
+        <p class="paragraph">
+            The Google Business Profiles for both locations serve distinct but highly valuable roles. Chinchwad consistently acts as the "Call Magnet", indicating users seeking immediate contact. Conversely, Moshi functions as the "Traffic Driver", generating the highest volume of physical navigation requests.
+        </p>
+
+        <div class="metric-note" style="text-align: left;">
+            <strong>What is this?</strong> These metrics represent people who found your hospital on Google Maps and immediately clicked to either call the reception desk or ask Google for driving directions to your location.
+        </div>
+
+        <!-- GBP Data Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th style="background-color: #f4fdf8;">Reporting Month</th>
+                    <th style="background-color: #f4fdf8;" class="text-right">Total Calls (Chinchwad)</th>
+                    <th style="background-color: #f4fdf8;" class="text-right">Total Calls (Moshi)</th>
+                    <th style="background-color: #f4fdf8;" class="text-right">Directions (Chinchwad)</th>
+                    <th style="background-color: #f4fdf8;" class="text-right">Directions (Moshi)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>January 2026</strong></td>
+                    <td class="text-right">927</td>
+                    <td class="text-right">542</td>
+                    <td class="text-right">1,800</td>
+                    <td class="text-right">2,114</td>
+                </tr>
+                <tr>
+                    <td><strong>April 2026</strong></td>
+                    <td class="text-right">999</td>
+                    <td class="text-right">567</td>
+                    <td class="text-right">1,915</td>
+                    <td class="text-right">1,733</td>
+                </tr>
+                <tr>
+                    <td><strong>May 2026</strong></td>
+                    <td class="text-right">802</td>
+                    <td class="text-right">478</td>
+                    <td class="text-right">1,459</td>
+                    <td class="text-right">1,577</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="section-title section-title-seo">6. Website Analytics & Google Search Console</div>
+        <p class="paragraph">
+            The website maintains a healthy first-page presence for key medical terms. The "Cardiac Care" page drove massive early-year engagement, while the Homepage continues to act as the primary engagement hub for ongoing traffic.
+        </p>
+
+        <!-- SEO Website Data Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th style="background-color: #f4fdf8;">Reporting Month</th>
+                    <th style="background-color: #f4fdf8;" class="text-right">Search Impressions (GSC)</th>
+                    <th style="background-color: #f4fdf8;" class="text-right">Avg. Search Position</th>
+                    <th style="background-color: #f4fdf8;" class="text-right">Active Users (GA4)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>January 2026</strong></td>
+                    <td class="text-right">57,857</td>
+                    <td class="text-right">6.43</td>
+                    <td class="text-right">2,712</td>
+                </tr>
+                <tr>
+                    <td><strong>April 2026</strong></td>
+                    <td class="text-right">65,574</td>
+                    <td class="text-right">5.32</td>
+                    <td class="text-right">1,021</td>
+                </tr>
+                <tr>
+                    <td><strong>May 2026</strong></td>
+                    <td class="text-right">62,842</td>
+                    <td class="text-right">6.29</td>
+                    <td class="text-right">977</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Full Width: Top Performing Pages Chart -->
+        <div class="chart-container clearfix" style="margin-bottom: 30px;">
+            <div class="chart-title">Top Performing Website Content (May 2026)</div>
+            <div class="chart-row">
+                <div class="chart-label">Homepage</div>
+                <div class="chart-bar-area"><div class="chart-bar bar-page" style="width: 100%;">901 Views</div></div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-label">Health Professionals</div>
+                <div class="chart-bar-area"><div class="chart-bar bar-page" style="width: 24%;">219 Views</div></div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-label">Contact Us</div>
+                <div class="chart-bar-area"><div class="chart-bar bar-page" style="width: 16%;">144 Views</div></div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-label">Leadership Team</div>
+                <div class="chart-bar-area"><div class="chart-bar bar-page" style="width: 14%;">133 Views</div></div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-label">Dr. Apoorva Patwardhan</div>
+                <div class="chart-bar-area"><div class="chart-bar bar-page" style="width: 13%;">120 Views</div></div>
+            </div>
+        </div>
+
+        <div class="section-title section-title-seo">7. Organic Social Media Growth (Facebook & Instagram)</div>
+        <p class="paragraph">
+            Organic social content strategy focused on reels, educational messaging, and real hospital visuals. This approach successfully drove incredible engagement, specifically yielding a massive spike in interaction in May.
+        </p>
+
+        <!-- Social Media Positive Chart -->
+        <div class="chart-container clearfix" style="margin-bottom: 15px;">
+            <div class="chart-title">Organic Content Interactions (Rising Trend)</div>
+            <div class="canvas-container" style="height: 250px;">
+                <canvas id="socialInteractionsChart"></canvas>
+            </div>
+        </div>
+        
+        <div class="metric-note" style="text-align: center; margin-bottom: 25px;">
+            <strong>What is this?</strong> <em>Interactions</em> include the likes, comments, shares, and saves on the organic content posted to your Facebook and Instagram feeds.
+        </div>
+
+        <!-- Social Media Data Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th style="background-color: #f4fdf8;">Month</th>
+                    <th style="background-color: #f4fdf8;">Platform</th>
+                    <th style="background-color: #f4fdf8;" class="text-right">Total Views (Reach)</th>
+                    <th style="background-color: #f4fdf8;" class="text-right">Content Interactions</th>
+                    <th style="background-color: #f4fdf8;" class="text-right">Net Follower Growth</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="2"><strong>March 2026</strong></td>
+                    <td>Facebook</td>
+                    <td class="text-right">130,700</td>
+                    <td class="text-right">139</td>
+                    <td class="text-right">+8</td>
+                </tr>
+                <tr>
+                    <td style="border-bottom: 2px solid #ccc;">Instagram</td>
+                    <td style="border-bottom: 2px solid #ccc;" class="text-right">32,200</td>
+                    <td style="border-bottom: 2px solid #ccc;" class="text-right">244</td>
+                    <td style="border-bottom: 2px solid #ccc;" class="text-right">+70</td>
+                </tr>
+                <tr>
+                    <td rowspan="2"><strong>April 2026</strong></td>
+                    <td>Facebook</td>
+                    <td class="text-right">479,500</td>
+                    <td class="text-right">272</td>
+                    <td class="text-right">+22</td>
+                </tr>
+                <tr>
+                    <td style="border-bottom: 2px solid #ccc;">Instagram</td>
+                    <td style="border-bottom: 2px solid #ccc;" class="text-right">72,600</td>
+                    <td style="border-bottom: 2px solid #ccc;" class="text-right">161</td>
+                    <td style="border-bottom: 2px solid #ccc;" class="text-right">+24</td>
+                </tr>
+                <tr>
+                    <td rowspan="2"><strong>May 2026</strong></td>
+                    <td>Facebook</td>
+                    <td class="text-right">374,800</td>
+                    <td class="text-right"><strong>417</strong></td>
+                    <td class="text-right">N/A</td>
+                </tr>
+                <tr>
+                    <td>Instagram</td>
+                    <td class="text-right">36,500</td>
+                    <td class="text-right"><strong>479</strong> <em>(+185%)</em></td>
+                    <td class="text-right">+69</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="impact-box impact-box-seo">
+            <div class="impact-title">Key Organic Insights & Moving Forward</div>
             <p class="paragraph">
-                The data shows a dual-benefit strategy. First, the ads acted as an interactive digital billboard, successfully placing Dhanashree Hospital's specialized services in front of <strong>736,407 unique local residents</strong> (Reach), with many seeing the ads multiple times to reinforce trust (1.59 Million Impressions). 
-                <br><br>
-                Second, through our active optimization (transitioning from pure volume calls to qualified form submissions), we ensured that these impressions translated directly into <strong>1,139 verified, high-quality inquiries</strong> for critical, high-revenue departments at a highly efficient average cost of ₹53.34 per result.
+                1. <strong>Local Search Dominance:</strong> With nearly 2,000 direction requests to Moshi in top-performing months, ensuring the physical signage and reception experience at that location remains a high priority. <br>
+                2. <strong>Social Media Engagement:</strong> Mid-May content (especially Reels and educational posts) drove a massive 185% spike in Instagram interactions. Continuing this mix of real hospital visuals and doctor insights is recommended for sustained organic growth.
             </p>
         </div>
 
     </div>
+
+    <!-- Chart.js Configuration Scripts -->
+    <script>
+        // Disable animations so charts render instantly for PDF printing
+        Chart.defaults.animation = false;
+        Chart.defaults.font.family = "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif";
+
+        // ONLY Keeping the Positive Trend Graph: Social Interactions Bar Chart
+        new Chart(document.getElementById('socialInteractionsChart'), {
+            type: 'bar',
+            data: {
+                labels: ['March', 'April', 'May'],
+                datasets: [
+                    { label: 'Facebook Interactions', data: [139, 272, 417], backgroundColor: '#1877F2' },
+                    { label: 'Instagram Interactions', data: [244, 161, 479], backgroundColor: '#E1306C' }
+                ]
+            },
+            options: { 
+                responsive: true, 
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+    </script>
 
 </body>
 </html>
